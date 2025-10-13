@@ -31,6 +31,8 @@
 
         <!-- Custom theme stylesheets -->
 
+        <!-- MathJax -->
+        <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
         <!-- Provide site root and default themes to javascript -->
         <script>
@@ -176,7 +178,138 @@
 
                 <div id="content" class="content">
                     <main>
-                        <h1 id="chapter-1"><a class="header" href="#chapter-1">Chapter 1</a></h1>
+                        <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
+<p>This book provides a <strong>practical introduction to control systems</strong> and their building blocks:</p>
+<ul>
+<li>PID controllers</li>
+<li>Two-point controllers</li>
+<li>Dead band, limits, and ranges</li>
+<li>Plant dynamics (PT0, PT1, PT2)</li>
+<li>Time domain signals such as steps, impulses, and periodic inputs.</li>
+</ul>
+<p>These concepts are foundational in control engineering for automation, process control, and mechatronic systems.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="pid-controllers"><a class="header" href="#pid-controllers">PID Controllers</a></h1>
+<pre><code class="language-mermaid">graph LR
+  SP[Setpoint] --&gt; E[Error]
+  E --&gt; PID[PID Controller]
+  PID --&gt; G[PT1 Plant]
+  G --&gt; PV[Process Variable]
+  PV --&gt;|Feedback| E
+
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="pid-parameters"><a class="header" href="#pid-parameters">PID Parameters</a></h1>
+<p>A <strong>PID controller</strong> (Proportional–Integral–Derivative) regulates a process variable by minimizing the error between the setpoint and actual value.</p>
+<h2 id="parameters"><a class="header" href="#parameters">Parameters:</a></h2>
+<ul>
+<li><strong>P (Proportional)</strong>: Amplifies the error.<br />
+( u(t) = K_p \cdot e(t) )</li>
+<li><strong>I (Integral)</strong>: Eliminates steady-state error by integrating over time.<br />
+( u(t) = K_i \int e(t) dt )</li>
+<li><strong>D (Derivative)</strong>: Predicts future error, stabilizing the system.<br />
+( u(t) = K_d \frac{de(t)}{dt} )</li>
+</ul>
+<h2 id="example"><a class="header" href="#example">Example</a></h2>
+<p>For a temperature control loop:</p>
+<ul>
+<li>( K_p = 2.0 )</li>
+<li>( K_i = 1.0 )</li>
+<li>( K_d = 0.5 )</li>
+</ul>
+<p>This will react fast to changes, correct offsets, and dampen oscillations.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="dead-band"><a class="header" href="#dead-band">Dead Band</a></h1>
+<p>A <strong>dead band</strong> is a range around the setpoint where the controller does not react.<br />
+Useful for reducing actuator wear and avoiding unnecessary switching.</p>
+<ul>
+<li>Example: Setpoint = 100 °C</li>
+<li>Dead band = ±1 °C</li>
+<li>Controller does nothing between 99–101 °C.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="output-limits"><a class="header" href="#output-limits">Output Limits</a></h1>
+<p>PID output must often be <strong>clamped</strong> to prevent unrealistic actuator commands.</p>
+<p>Example:</p>
+<ul>
+<li>Controller output: 0–100%</li>
+<li>Computed output: 130%</li>
+<li>After limiting: 100%</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="input-ranges"><a class="header" href="#input-ranges">Input Ranges</a></h1>
+<p>Scaling input signals ensures the controller works within meaningful bounds.</p>
+<ul>
+<li>Raw signal: 4–20 mA</li>
+<li>Scaled process range: 0–100 °C</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="plant-types"><a class="header" href="#plant-types">Plant Types</a></h1>
+<p>A <strong>plant</strong> is the process being controlled. It can have different dynamic behaviors, often modeled by transfer functions.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="pt0-system"><a class="header" href="#pt0-system">PT0 System</a></h1>
+<p>A PT0 system is <strong>static</strong> (no dynamics).</p>
+<p>[
+G(s) = K
+]</p>
+<p>Example:</p>
+<ul>
+<li>Amplifier gain of 2 → Output is always 2× input.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="pt1-system"><a class="header" href="#pt1-system">PT1 System</a></h1>
+<p>A PT1 system has <strong>first-order dynamics</strong> with time constant ( T ).</p>
+<p>[
+G(s) = \frac{K}{1 + T s}
+]</p>
+<ul>
+<li>( T ) controls response speed</li>
+<li>Common in temperature or pressure systems</li>
+</ul>
+<p>Example:</p>
+<ul>
+<li>( K = 1 )</li>
+<li>( T = 5 ) s</li>
+<li>Step response reaches 63% of final value in 5 s.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="pt2-system"><a class="header" href="#pt2-system">PT2 System</a></h1>
+<p>A PT2 system has <strong>second-order dynamics</strong>, often underdamped.</p>
+<p>[
+G(s) = \frac{K}{(1 + T_1 s)(1 + T_2 s)}
+]</p>
+<ul>
+<li>Can oscillate</li>
+<li>Used for mechanical systems with inertia and damping</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="time-signals"><a class="header" href="#time-signals">Time Signals</a></h1>
+<p>Common input signals used for testing control systems include:</p>
+<ul>
+<li>Step functions</li>
+<li>Impulses</li>
+<li>Superpositions</li>
+<li>Periodic functions</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="step-function"><a class="header" href="#step-function">Step Function</a></h1>
+<p>A <strong>step signal</strong> jumps from one value to another at ( t = 0 ).</p>
+<p>[
+u(t) =
+\begin{cases}
+0 &amp; t &lt; 0 \
+A &amp; t \ge 0
+\end{cases}
+]</p>
+<ul>
+<li>Useful for identifying system dynamics.</li>
+<li>Typical test for PID tuning.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="impulse-function"><a class="header" href="#impulse-function">Impulse Function</a></h1>
+<p>An <strong>impulse</strong> is a sudden, infinitely short signal with unit area.</p>
+<p>Used in theory to study system response and identify dynamics.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="superposition"><a class="header" href="#superposition">Superposition</a></h1>
+<p>Superposition allows combining multiple input signals.</p>
+<p>Example:
+[
+u(t) = u_1(t) + u_2(t)
+]</p>
+<p>Used to test linearity and system behavior under multiple disturbances.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="periodic-signals"><a class="header" href="#periodic-signals">Periodic Signals</a></h1>
+<p>Periodic signals repeat over time, e.g., sinusoidal or square waves.</p>
+<p>[
+u(t) = A \sin(\omega t)
+]</p>
+<p>Useful for frequency response analysis.</p>
 
                     </main>
 
@@ -215,7 +348,9 @@
 
         <script>
         window.addEventListener('load', function() {
-            window.setTimeout(window.print, 100);
+            MathJax.Hub.Register.StartupHook('End', function() {
+                window.setTimeout(window.print, 100);
+            });
         });
         </script>
 
