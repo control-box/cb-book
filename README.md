@@ -9,6 +9,8 @@ To preview the book on your machine:
 ```bash
 # Install mdBook if you don’t have it
 cargo install mdbook
+cargo install mdbook-mermaid
+
 
 # Build the book
 mdbook build
